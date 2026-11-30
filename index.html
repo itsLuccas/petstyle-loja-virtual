@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pet&Style: produtos com estilo para cães e gatos. Rações, brinquedos, caminhas e acessórios.">
+    <title>Pet&amp;Style | Loja para pets</title>
+
+    <!-- Tailwind CSS v4 via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Personalização do tema (Tailwind v4): cria classes como bg-marca, text-marca-escura... -->
+    <style type="text/tailwindcss">
+        @theme {
+            --color-marca: #f97316;
+            --color-marca-escura: #c2410c;
+            --color-marca-clara: #ffedd5;
+            --color-menta: #14b8a6;
+            --color-creme: #fffaf3;
+        }
+    </style>
+</head>
+<body class="bg-creme text-slate-800 antialiased">
+
+    <!-- ===================== HEADER (Flexbox) ===================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-2 text-2xl font-extrabold tracking-tight">
+                    <span class="flex items-center justify-center w-10 h-10 rounded-full bg-marca text-white text-xl" aria-hidden="true">🐾</span>
+                    <span>Pet<span class="text-marca">&amp;</span>Style</span>
+                </a>
+
+                <!-- Menu desktop: escondido no celular, flex a partir de md -->
+                <nav class="hidden md:flex items-center gap-8 font-medium" aria-label="Menu principal">
+                    <a href="#inicio" class="hover:text-marca transition-colors">Início</a>
+                    <a href="#produtos" class="hover:text-marca transition-colors">Produtos</a>
+                    <a href="#depoimentos" class="hover:text-marca transition-colors">Depoimentos</a>
+                    <a href="#contato" class="hover:text-marca transition-colors">Contato</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <!-- Carrinho com contador -->
+                    <a href="#produtos" class="relative flex items-center justify-center w-11 h-11 rounded-full bg-marca-clara hover:bg-orange-200 transition-colors" aria-label="Carrinho">
+                        <span class="text-xl" aria-hidden="true">🛒</span>
+                        <span id="contador-carrinho" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-menta text-white text-xs font-bold flex items-center justify-center">0</span>
+                    </a>
+
+                    <!-- Botão hambúrguer: só aparece no celular -->
+                    <button id="botao-menu" type="button" class="md:hidden flex flex-col justify-center gap-1.5 w-11 h-11 px-2.5 rounded-lg hover:bg-slate-100"
+                            aria-controls="menu-mobile" aria-expanded="false" aria-label="Abrir menu">
+                        <span class="block h-0.5 w-full bg-slate-800 rounded"></span>
+                        <span class="block h-0.5 w-full bg-slate-800 rounded"></span>
+                        <span class="block h-0.5 w-full bg-slate-800 rounded"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu mobile: começa escondido; o JavaScript alterna a classe "hidden" -->
+        <nav id="menu-mobile" class="hidden md:hidden border-t border-slate-100 bg-white" aria-label="Menu mobile">
+            <div class="flex flex-col px-4 py-3 font-medium">
+                <a href="#inicio" class="py-3 border-b border-slate-100 hover:text-marca">Início</a>
+                <a href="#produtos" class="py-3 border-b border-slate-100 hover:text-marca">Produtos</a>
+                <a href="#depoimentos" class="py-3 border-b border-slate-100 hover:text-marca">Depoimentos</a>
+                <a href="#contato" class="py-3 hover:text-marca">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===================== HERO (Grid 1 → 2 colunas) ===================== -->
+        <section id="inicio" class="scroll-mt-20 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 grid md:grid-cols-2 items-center gap-10">
+
+                <!-- Texto: centralizado no celular, à esquerda a partir de md -->
+                <div class="text-center md:text-left">
+                    <span class="inline-block mb-4 px-4 py-1 rounded-full bg-marca-clara text-marca-escura text-sm font-semibold">
+                        Frete grátis acima de R$ 199
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        Tudo que seu pet ama, com <span class="text-marca">muito estilo</span>.
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 max-w-xl mx-auto md:mx-0">
+                        Rações, brinquedos, caminhas e acessórios selecionados por veterinários
+                        para deixar seu cão ou gato feliz, saudável e na moda.
+                    </p>
+                    <!-- Botões: empilhados no celular, lado a lado a partir de sm -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#produtos" class="px-8 py-3 rounded-full bg-marca hover:bg-marca-escura text-white font-semibold shadow-lg shadow-orange-200 transition-colors">
+                            Ver produtos
+                        </a>
+                        <a href="#contato" class="px-8 py-3 rounded-full border-2 border-slate-800 hover:bg-slate-800 hover:text-white font-semibold transition-colors">
+                            Fale conosco
+                        </a>
+                    </div>
+
+                    <!-- Números -->
+                    <div class="flex justify-center md:justify-start gap-8 mt-10">
+                        <div>
+                            <p class="text-3xl font-extrabold text-marca">+5 mil</p>
+                            <p class="text-sm text-slate-500">pets atendidos</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-marca">4,9 ★</p>
+                            <p class="text-sm text-slate-500">nota dos clientes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagem de destaque -->
+                <div class="flex justify-center">
+                    <img src="imagens/hero.png" alt="Ilustração de um cachorro e um gato felizes com brinquedos"
+                         class="w-72 sm:w-96 lg:w-full max-w-md drop-shadow-xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== PRODUTOS (Grid 1 → 2 → 3 colunas) ===================== -->
+        <section id="produtos" class="scroll-mt-20 bg-white py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <p class="text-marca font-semibold uppercase tracking-widest text-sm mb-2">Produtos</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold">Os queridinhos da semana</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+                    <!-- Card 1 -->
+                    <article class="group flex flex-col bg-creme rounded-3xl overflow-hidden border border-orange-100 hover:shadow-xl hover:-translate-y-1 transition">
+                        <img src="imagens/racao.jpg" alt="Ilustração de ração para cães" class="w-full aspect-square object-cover">
+                        <div class="flex flex-col flex-1 p-6">
+                            <span class="self-start mb-3 px-3 py-1 rounded-full bg-orange-100 text-marca-escura text-xs font-semibold">Cães</span>
+                            <h3 class="text-xl font-bold mb-1">Ração Premium 10 kg</h3>
+                            <p class="text-slate-500 text-sm mb-4">Sabor carne e vegetais, para cães adultos de todos os portes.</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <p class="text-2xl font-extrabold">R$ 189,90</p>
+                                <button type="button" class="botao-comprar px-4 py-2 rounded-full bg-slate-800 group-hover:bg-marca text-white text-sm font-semibold transition-colors">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="group flex flex-col bg-creme rounded-3xl overflow-hidden border border-orange-100 hover:shadow-xl hover:-translate-y-1 transition">
+                        <img src="imagens/bolinha.jpg" alt="Ilustração de bolinha de brinquedo" class="w-full aspect-square object-cover">
+                        <div class="flex flex-col flex-1 p-6">
+                            <span class="self-start mb-3 px-3 py-1 rounded-full bg-lime-100 text-lime-800 text-xs font-semibold">Brinquedos</span>
+                            <h3 class="text-xl font-bold mb-1">Bolinha Interativa</h3>
+                            <p class="text-slate-500 text-sm mb-4">Borracha atóxica e resistente, com espaço para petiscos.</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <p class="text-2xl font-extrabold">R$ 29,90</p>
+                                <button type="button" class="botao-comprar px-4 py-2 rounded-full bg-slate-800 group-hover:bg-marca text-white text-sm font-semibold transition-colors">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="group flex flex-col bg-creme rounded-3xl overflow-hidden border border-orange-100 hover:shadow-xl hover:-translate-y-1 transition">
+                        <img src="imagens/caminha.jpg" alt="Ilustração de cesto usado como caminha" class="w-full aspect-square object-cover">
+                        <div class="flex flex-col flex-1 p-6">
+                            <span class="self-start mb-3 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold">Conforto</span>
+                            <h3 class="text-xl font-bold mb-1">Caminha Cesto Nuvem</h3>
+                            <p class="text-slate-500 text-sm mb-4">Almofada removível e lavável, ideal para pets de pequeno porte.</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <p class="text-2xl font-extrabold">R$ 149,90</p>
+                                <button type="button" class="botao-comprar px-4 py-2 rounded-full bg-slate-800 group-hover:bg-marca text-white text-sm font-semibold transition-colors">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="group flex flex-col bg-creme rounded-3xl overflow-hidden border border-orange-100 hover:shadow-xl hover:-translate-y-1 transition">
+                        <img src="imagens/arranhador.jpg" alt="Ilustração de gato representando o arranhador" class="w-full aspect-square object-cover">
+                        <div class="flex flex-col flex-1 p-6">
+                            <span class="self-start mb-3 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-semibold">Gatos</span>
+                            <h3 class="text-xl font-bold mb-1">Arranhador Torre</h3>
+                            <p class="text-slate-500 text-sm mb-4">Três andares com toca, sisal natural e brinquedo pendurado.</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <p class="text-2xl font-extrabold">R$ 219,90</p>
+                                <button type="button" class="botao-comprar px-4 py-2 rounded-full bg-slate-800 group-hover:bg-marca text-white text-sm font-semibold transition-colors">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="group flex flex-col bg-creme rounded-3xl overflow-hidden border border-orange-100 hover:shadow-xl hover:-translate-y-1 transition">
+                        <img src="imagens/shampoo.jpg" alt="Ilustração de frasco de shampoo" class="w-full aspect-square object-cover">
+                        <div class="flex flex-col flex-1 p-6">
+                            <span class="self-start mb-3 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold">Higiene</span>
+                            <h3 class="text-xl font-bold mb-1">Shampoo Neutro Pet</h3>
+                            <p class="text-slate-500 text-sm mb-4">Hipoalergênico, com aloe vera. Para cães e gatos.</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <p class="text-2xl font-extrabold">R$ 39,90</p>
+                                <button type="button" class="botao-comprar px-4 py-2 rounded-full bg-slate-800 group-hover:bg-marca text-white text-sm font-semibold transition-colors">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article class="group flex flex-col bg-creme rounded-3xl overflow-hidden border border-orange-100 hover:shadow-xl hover:-translate-y-1 transition">
+                        <img src="imagens/bandana.jpg" alt="Ilustração de laço representando a bandana" class="w-full aspect-square object-cover">
+                        <div class="flex flex-col flex-1 p-6">
+                            <span class="self-start mb-3 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold">Moda</span>
+                            <h3 class="text-xl font-bold mb-1">Bandana Estilosa</h3>
+                            <p class="text-slate-500 text-sm mb-4">Tecido leve com estampas exclusivas. Tamanhos P, M e G.</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <p class="text-2xl font-extrabold">R$ 49,90</p>
+                                <button type="button" class="botao-comprar px-4 py-2 rounded-full bg-slate-800 group-hover:bg-marca text-white text-sm font-semibold transition-colors">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== DEPOIMENTOS (Grid 1 → 3 colunas) ===================== -->
+        <section id="depoimentos" class="scroll-mt-20 py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <p class="text-marca font-semibold uppercase tracking-widest text-sm mb-2">Depoimentos</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold">Tutores felizes, pets mais ainda</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <figure class="flex flex-col bg-white p-8 rounded-3xl shadow-sm border-t-4 border-marca">
+                        <p class="text-amber-400 text-lg mb-4" aria-label="5 de 5 estrelas">★★★★★</p>
+                        <blockquote class="flex-1 text-slate-600 italic mb-6">
+                            "A caminha nuvem virou o lugar favorito da Mel. Chegou rapidinho e a qualidade é ótima!"
+                        </blockquote>
+                        <figcaption class="flex items-center gap-3">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-full bg-orange-100 text-2xl" aria-hidden="true">🐶</span>
+                            <span><strong class="block">Camila Rocha</strong><span class="text-sm text-slate-500">tutora da Mel</span></span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="flex flex-col bg-white p-8 rounded-3xl shadow-sm border-t-4 border-menta">
+                        <p class="text-amber-400 text-lg mb-4" aria-label="5 de 5 estrelas">★★★★★</p>
+                        <blockquote class="flex-1 text-slate-600 italic mb-6">
+                            "O Thor destruía todo brinquedo em um dia. A bolinha interativa já dura três meses!"
+                        </blockquote>
+                        <figcaption class="flex items-center gap-3">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-100 text-2xl" aria-hidden="true">🐕</span>
+                            <span><strong class="block">Rafael Lima</strong><span class="text-sm text-slate-500">tutor do Thor</span></span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="flex flex-col bg-white p-8 rounded-3xl shadow-sm border-t-4 border-purple-400">
+                        <p class="text-amber-400 text-lg mb-4" aria-label="5 de 5 estrelas">★★★★★</p>
+                        <blockquote class="flex-1 text-slate-600 italic mb-6">
+                            "Atendimento super atencioso. Me ajudaram a escolher o arranhador ideal para meus dois gatos."
+                        </blockquote>
+                        <figcaption class="flex items-center gap-3">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-100 text-2xl" aria-hidden="true">🐱</span>
+                            <span><strong class="block">Juliana Prado</strong><span class="text-sm text-slate-500">tutora da Nina e do Tom</span></span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CONTATO (Grid 1 → 2 colunas) ===================== -->
+        <section id="contato" class="scroll-mt-20 bg-slate-900 text-white py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+
+                <!-- Informações -->
+                <div>
+                    <p class="text-marca font-semibold uppercase tracking-widest text-sm mb-2">Contato</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Fale com a gente</h2>
+                    <p class="text-slate-300 mb-8 max-w-md">
+                        Dúvidas sobre produtos, tamanhos ou entregas? Nossa equipe responde em até 1 dia útil.
+                    </p>
+                    <ul class="space-y-5">
+                        <li class="flex items-center gap-4">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-2xl bg-white/10 text-xl" aria-hidden="true">✉️</span>
+                            <span><span class="block text-sm text-slate-400">E-mail</span>
+                                <a href="mailto:contato@petstyle.com.br" class="font-semibold hover:text-marca">contato@petstyle.com.br</a></span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-2xl bg-white/10 text-xl" aria-hidden="true">📞</span>
+                            <span><span class="block text-sm text-slate-400">Telefone / WhatsApp</span>
+                                <a href="tel:+5511977776666" class="font-semibold hover:text-marca">(11) 97777-6666</a></span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-2xl bg-white/10 text-xl" aria-hidden="true">📍</span>
+                            <span><span class="block text-sm text-slate-400">Loja física</span>
+                                <span class="font-semibold">Av. dos Bichos, 789 – Pinheiros, São Paulo – SP</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Formulário (sem backend) -->
+                <form id="form-contato" class="bg-white text-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl space-y-5">
+                    <p id="mensagem-sucesso" class="hidden p-4 rounded-xl bg-teal-50 text-teal-800 font-medium" role="status">
+                        ✅ Mensagem enviada! Responderemos em breve.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="nome" class="block text-sm font-semibold mb-2">Nome</label>
+                            <input id="nome" name="nome" type="text" required placeholder="Seu nome"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-marca focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold mb-2">E-mail</label>
+                            <input id="email" name="email" type="email" required placeholder="voce@email.com"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-marca focus:border-transparent">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="mensagem" class="block text-sm font-semibold mb-2">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Como podemos ajudar você e seu pet?"
+                                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-marca focus:border-transparent resize-y"></textarea>
+                    </div>
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-full bg-marca hover:bg-marca-escura text-white font-semibold transition-colors">
+                        Enviar mensagem
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== RODAPÉ ===================== -->
+    <footer class="bg-slate-950 text-slate-400 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-center">
+            <p>&copy; 2026 Pet&amp;Style – loja fictícia para o curso Front-End da EBAC.</p>
+            <p>Feito com 🧡 e Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile: mostra/esconde alternando a classe "hidden" do Tailwind
+        const botaoMenu = document.getElementById('botao-menu');
+        const menuMobile = document.getElementById('menu-mobile');
+
+        botaoMenu.addEventListener('click', () => {
+            const aberto = menuMobile.classList.toggle('hidden') === false;
+            botaoMenu.setAttribute('aria-expanded', aberto);
+        });
+
+        // Fecha o menu ao clicar em um link
+        menuMobile.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                menuMobile.classList.add('hidden');
+                botaoMenu.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Carrinho fictício: soma 1 ao contador a cada clique em "Adicionar"
+        const contador = document.getElementById('contador-carrinho');
+        document.querySelectorAll('.botao-comprar').forEach((botao) => {
+            botao.addEventListener('click', () => {
+                contador.textContent = Number(contador.textContent) + 1;
+                botao.textContent = 'Adicionado ✓';
+                setTimeout(() => { botao.textContent = 'Adicionar'; }, 1500);
+            });
+        });
+
+        // Formulário sem backend: o navegador valida os campos "required"; aqui só mostramos a confirmação
+        const form = document.getElementById('form-contato');
+        form.addEventListener('submit', (evento) => {
+            evento.preventDefault();
+            document.getElementById('mensagem-sucesso').classList.remove('hidden');
+            form.reset();
+        });
+    </script>
+</body>
+</html>
